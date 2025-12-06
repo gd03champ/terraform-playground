@@ -1,13 +1,14 @@
 provider "azurerm" {
   features {}
 
-  subscription_id = "xxx0000-xxx0-xxx0-xxx0-xxx000000000"
+  # getting subscription id from env variable
+  subscription_id = var.subscription_id
 }
 
 
 resource "azurerm_resource_group" "rg" {
   name     = "myTFResourceGroup"
-  location = "westus2"
+  location = var.location
 }
 
 resource "azurerm_virtual_network" "vnet" {

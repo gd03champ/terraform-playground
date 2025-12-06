@@ -4,4 +4,9 @@
 *.tfstate.backup
 *.tfplan
 *.tfplan.*
+tfplan
 .terraform.tfstate.lock.info
+.env
+env
+variables.tf
+chat.py
