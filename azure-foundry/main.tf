@@ -26,14 +26,24 @@ resource "azapi_resource" "ai_foundry" {
     }
 
     properties = {
-      # Support both Entra ID and API Key authentication for Cognitive Services account
+      # support both Entra ID and API Key authentication for Cognitive Services account
       disableLocalAuth = false
 
-      # Specifies that this is an AI Foundry resourceyes
       allowProjectManagement = true
+      customSubDomainName    = "devopstest-aifoundryhub"
 
-      # Set custom subdomain name for DNS names created for this Foundry resource
-      customSubDomainName = "devopstest-aifoundryhub"
+      # Firewall
+
+      # must be enabled to allow the IP rules to work
+      publicNetworkAccess = "Enabled"
+
+      networkAcls = {
+        defaultAction = "Deny"
+        ipRules       = local.whitelist_ips
+
+        # If you Azure internal subnets is needed (e.g. Staging VNET in Azure)
+        virtualNetworkRules = []
+      }
     }
   }
 }
