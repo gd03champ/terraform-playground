@@ -7,3 +7,18 @@ variable "location" {
   type    = string
   default = "southindia"
 }
+
+locals {
+
+  prod_nat_ips = [
+    "127.0.0.1"
+  ]
+
+  zscaler_ips = [
+    "127.0.0.1"
+  ]
+
+  whitelist_ips = [for ip in concat(local.prod_nat_ips, local.zscaler_ips) : {
+    value = ip
+  }]
+}
